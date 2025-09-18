@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root, html, body {
+  padding: 0;
+  margin: 0;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Support class-based dark mode via next-themes */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Brand palette (Haiti flag inspired) */
+:root {
+  --brand-blue: #002B7F;  /* Haitian flag blue */
+  --brand-red: #DC1C2E;   /* Haitian flag red */
+  --gold: #C9A227;        /* Accent gold seen in creative */
+  --charcoal: #111827;    /* Neutral text */
+  --offwhite: #FAFAF7;    /* Warm background */
+}
+
+@theme inline {
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
+  --color-gold: var(--gold);
+  --color-charcoal: var(--charcoal);
+  --color-offwhite: var(--offwhite);
+}
+
+/* Premium accents */
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
+@utility shadow-glow {
+  box-shadow: 0 8px 40px -8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(201, 162, 39, 0.25);
+}
+
+@utility bg-flag-gradient {
+  background-image:
+    radial-gradient(60% 80% at 0% 0%, rgba(201, 162, 39, 0.14), transparent 60%),
+    linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-red) 100%);
+}
+
+@utility card {
+  @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur p-6;
+  box-shadow: 0 8px 40px -8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(201, 162, 39, 0.25);
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold border border-white/10 bg-white/10 backdrop-blur;
+}
